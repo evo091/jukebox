@@ -19,12 +19,24 @@ export async function getTracks() {
     return tracks;
 }
 
+export async function getTracksByPlaylistId(id) {
+    const sql = `
+    SELECT tracks.*
+    FROM tracks
+        JOIN playlists_tracks ON playlists_tracks.track_id = tracks.id
+        JOIN playlists ON playlists.id = playlists_tracks.playlist_id
+    WHERE playlists.id = $1
+    `;
+    const { rows: tracks } = await db.query(sql, [id]);
+    return tracks;
+}
+
 export async function getTrackById(id) {
     const sql = `
     SELECT *
     FROM tracks
     WHERE id = $1
     `;
-    const { rows: tracks } = await db.query(sql, [id]);
-    return [tracks];
+    const { rows: [track] } = await db.query(sql, [id]);
+    return track;
 };

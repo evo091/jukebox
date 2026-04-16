@@ -1,5 +1,5 @@
-DROP TABLE IF EXISTS playlists;
-DROP TABLE IF EXISTS tracks;
+DROP TABLE IF EXISTS playlists CASCADE;
+DROP TABLE IF EXISTS tracks CASCADE;
 DROP TABLE IF EXISTS playlists_tracks;
 
 CREATE TABLE playlists (
@@ -11,7 +11,7 @@ CREATE TABLE playlists (
 CREATE TABLE tracks (
   id serial PRIMARY KEY,
   name text NOT NULL,
-  duration_ms text NOT NULL
+  duration_ms integer NOT NULL
 );
 
 CREATE TABLE playlists_tracks (

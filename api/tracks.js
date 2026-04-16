@@ -5,23 +5,18 @@ import {
     getTrackById,
 } from '#db/queries/tracks';
 
-trackRouter.get('/', (req, res) => {
-    const tracks = getTracks();
+trackRouter.get('/', async (req, res) => {
+    const tracks = await getTracks();
     res.send(tracks);
 });
 
-trackRouter.param('id', (req, res, next, id) => {
-    const track = getTrackById(id);
+trackRouter.get('/:id', async (req, res) => {
+    const track = await getTrackById(req.params.id);
     if (!track) {
         return res.status(404).send('Track not found by that ID.');
     }
 
-    req.track = track;
-    next();
-});
-
-trackRouter.get('/:id', (req, res) => {
-    res.send(req.track);
+    res.send(track);
 });
 
 export default trackRouter;

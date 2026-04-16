@@ -6,18 +6,6 @@ export async function createPlaylistsTracks(playlistId, trackId) {
     VALUES ($1, $2)
     RETURNING *
     `;
-    const { rows: [playlists_tracks] } = await db.query(sql, [playlistId, trackId]);
-    return playlists_tracks;
-}
-
-export async function getTracksByPlaylistId(id) {
-    const sql = `
-    SELECT *
-    FROM playlists_tracks
-        JOIN playlists on playlist.name = playlists.name
-        JOIN tracks on track.name = tracks.name
-    WHERE playlist_id = $1
-    `;
-    const { rows: playlists_tracks } = await db.query(sql, [id]);
-    return playlists_tracks;
+    const { rows: [playlistTrack] } = await db.query(sql, [playlistId, trackId]);
+    return playlistTrack;
 }

@@ -6,7 +6,7 @@ export async function createPlaylist(name, description) {
     VALUES ($1, $2)
     RETURNING *
     `;
-    const { rows: [playlist] } = await db.query(sql, [name, description]);
+    const { rows: [playlist], } = await db.query(sql, [name, description]);
     return playlist;
 };
 
@@ -25,6 +25,6 @@ export async function getPlaylistById(id) {
     FROM playlists
     WHERE id = $1
     `;
-    const { rows: playlists } = await db.query(sql, [id]);
-    return [playlists];
+    const { rows: [playlists] } = await db.query(sql, [id]);
+    return playlists;
 };
