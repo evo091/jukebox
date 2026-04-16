@@ -17,5 +17,6 @@ CREATE TABLE tracks (
 CREATE TABLE playlists_tracks (
   id serial PRIMARY KEY,
   playlist_id integer NOT NULL REFERENCES playlists(id) ON DELETE CASCADE,
-  tracks_id integer UNIQUE NOT NULL REFERENCES tracks(id) ON DELETE CASCADE
+  track_id integer NOT NULL REFERENCES tracks(id) ON DELETE CASCADE,
+  UNIQUE(playlist_id, track_id)
 );-- TODO
